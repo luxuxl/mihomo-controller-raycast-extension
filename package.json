@@ -1,0 +1,99 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "mihomo-controller",
+  "title": "Mihomo Controller",
+  "description": "Browse proxy groups, switch nodes, view live connections and traffic, and change proxy mode for Mihomo (Clash Meta).",
+  "icon": "icon.png",
+  "author": "luxuxl",
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Developer Tools",
+    "System"
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.95.1",
+    "ws": "^8.23.3",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.4",
+    "@types/ws": "^8.18.2",
+    "typescript": "^5.6.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  },
+  "commands": [
+    {
+      "name": "proxy-groups",
+      "title": "Proxy Groups",
+      "description": "List proxy groups and switch the active node.",
+      "mode": "view"
+    },
+    {
+      "name": "connections",
+      "title": "Connections",
+      "description": "View live traffic and active connections, and close them individually or in bulk.",
+      "mode": "view"
+    },
+    {
+      "name": "rules",
+      "title": "Rules",
+      "description": "Browse Mihomo routing rules with type, payload, target and hit counts.",
+      "mode": "view"
+    },
+    {
+      "name": "subscription",
+      "title": "Subscription",
+      "description": "View and update the Mihomo subscription URL.",
+      "mode": "view"
+    },
+    {
+      "name": "mode",
+      "title": "Switch Mode",
+      "description": "Change Mihomo between Rule, Global and Direct mode.",
+      "mode": "view"
+    },
+    {
+      "name": "settings",
+      "title": "Settings",
+      "description": "Configure the Mihomo API host, secret and system proxy sync.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "apiHost",
+      "title": "API Host",
+      "description": "Mihomo external controller address.",
+      "type": "textfield",
+      "required": false,
+      "default": "http://127.0.0.1:9090",
+      "placeholder": "http://127.0.0.1:9090"
+    },
+    {
+      "name": "apiSecret",
+      "title": "API Secret",
+      "description": "external-controller secret, leave empty if none is set.",
+      "type": "password",
+      "required": false,
+      "placeholder": "optional"
+    },
+    {
+      "name": "syncSystemProxy",
+      "title": "Sync System Proxy",
+      "label": "Sync macOS system proxy with mode",
+      "description": "Turn the system HTTP/HTTPS/SOCKS proxy on when switching to Rule or Global. Direct leaves it unchanged.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    }
+  ]
+}
